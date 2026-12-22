@@ -603,12 +603,12 @@ component displayName="ChronoPort" {
     }
 
     private string function _describeHourMinute( required array hour, required array minute ) {
+        // hour and/or minute may have no single value (e.g. range "6-22", step "0/30")
         var h = _firstValue( arguments.hour );
         var m = _firstValue( arguments.minute );
-        if ( IsNull( h ) ) {
-            return _describeCron( arguments.hour ) & ":" & _pad( _firstValue( arguments.minute ) );
-        }
-        return _pad( h ) & ":" & _pad( m );
+        var hDesc = IsNull( h ) ? _describeCron( arguments.hour )   : _pad( h );
+        var mDesc = IsNull( m ) ? _describeCron( arguments.minute ) : _pad( m );
+        return hDesc & ":" & mDesc;
     }
 
     private string function _describeMonth( required array constraints, required string locale ) {
